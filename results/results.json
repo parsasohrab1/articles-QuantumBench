@@ -9,7 +9,7 @@
     "train_device": "FakeSherbrooke",
     "external_device": "FakeKyoto",
     "train": {
-      "mean_fidelity_proxy": 0.97930908203125,
+      "mean_fidelity_proxy": 0.97607421875,
       "circuits": [
         {
           "circuit": "bell",
@@ -17,7 +17,7 @@
             0,
             1
           ],
-          "fidelity_proxy": 0.96240234375
+          "fidelity_proxy": 0.96826171875
         },
         {
           "circuit": "x_gate",
@@ -32,14 +32,14 @@
             2,
             3
           ],
-          "fidelity_proxy": 0.966796875
+          "fidelity_proxy": 0.9619140625
         },
         {
           "circuit": "x_gate",
           "qubits": [
             2
           ],
-          "fidelity_proxy": 0.9892578125
+          "fidelity_proxy": 0.986328125
         },
         {
           "circuit": "bell",
@@ -47,14 +47,14 @@
             4,
             5
           ],
-          "fidelity_proxy": 0.966796875
+          "fidelity_proxy": 0.96337890625
         },
         {
           "circuit": "x_gate",
           "qubits": [
             4
           ],
-          "fidelity_proxy": 0.99267578125
+          "fidelity_proxy": 0.98779296875
         },
         {
           "circuit": "bell",
@@ -62,19 +62,19 @@
             10,
             11
           ],
-          "fidelity_proxy": 0.97412109375
+          "fidelity_proxy": 0.9638671875
         },
         {
           "circuit": "x_gate",
           "qubits": [
             10
           ],
-          "fidelity_proxy": 0.9921875
+          "fidelity_proxy": 0.98681640625
         }
       ]
     },
     "external": {
-      "mean_fidelity_proxy": 0.80975341796875,
+      "mean_fidelity_proxy": 0.813232421875,
       "circuits": [
         {
           "circuit": "bell",
@@ -82,14 +82,14 @@
             0,
             1
           ],
-          "fidelity_proxy": 0.78955078125
+          "fidelity_proxy": 0.79248046875
         },
         {
           "circuit": "x_gate",
           "qubits": [
             0
           ],
-          "fidelity_proxy": 0.83740234375
+          "fidelity_proxy": 0.84326171875
         },
         {
           "circuit": "bell",
@@ -97,14 +97,14 @@
             2,
             3
           ],
-          "fidelity_proxy": 0.7724609375
+          "fidelity_proxy": 0.80029296875
         },
         {
           "circuit": "x_gate",
           "qubits": [
             2
           ],
-          "fidelity_proxy": 0.83984375
+          "fidelity_proxy": 0.837890625
         },
         {
           "circuit": "bell",
@@ -112,14 +112,14 @@
             4,
             5
           ],
-          "fidelity_proxy": 0.77734375
+          "fidelity_proxy": 0.7880859375
         },
         {
           "circuit": "x_gate",
           "qubits": [
             4
           ],
-          "fidelity_proxy": 0.85009765625
+          "fidelity_proxy": 0.82763671875
         },
         {
           "circuit": "bell",
@@ -127,37 +127,37 @@
             10,
             11
           ],
-          "fidelity_proxy": 0.7783203125
+          "fidelity_proxy": 0.77978515625
         },
         {
           "circuit": "x_gate",
           "qubits": [
             10
           ],
-          "fidelity_proxy": 0.8330078125
+          "fidelity_proxy": 0.83642578125
         }
       ]
     },
-    "generalization_gap": 0.1695556640625
+    "generalization_gap": 0.162841796875
   },
   "operational_replay": {
     "FakeSherbrooke": {
       "device": "FakeSherbrooke",
       "replay_windows": 13,
-      "mean_latency_ms": 2402.562128615413,
-      "p95_latency_ms": 2539.924440599998,
-      "mean_fidelity_proxy": 0.9870042067307693,
-      "fidelity_drift_std": 0.0014615849167085707,
+      "mean_latency_ms": 2519.7432823846166,
+      "p95_latency_ms": 2734.5426492,
+      "mean_fidelity_proxy": 0.9888822115384616,
+      "fidelity_drift_std": 0.003935437828048806,
       "fidelity_drop_alerts": 0,
       "run_failures": 0
     },
     "FakeKyoto": {
       "device": "FakeKyoto",
       "replay_windows": 13,
-      "mean_latency_ms": 2754.3350266153957,
-      "p95_latency_ms": 2947.7193569999145,
-      "mean_fidelity_proxy": 0.8389423076923077,
-      "fidelity_drift_std": 0.007753684859874691,
+      "mean_latency_ms": 2775.221852999996,
+      "p95_latency_ms": 2899.0695503999746,
+      "mean_fidelity_proxy": 0.8374399038461539,
+      "fidelity_drift_std": 0.013733121743161675,
       "fidelity_drop_alerts": 0,
       "run_failures": 0
     }
@@ -168,9 +168,9 @@
       {
         "device": "FakeKyoto",
         "circuit": "bell",
-        "fidelity_proxy": 0.78662109375,
+        "fidelity_proxy": 0.76318359375,
         "threshold": 0.9,
-        "message": "FakeKyoto bell fidelity proxy 0.787 < 0.9"
+        "message": "FakeKyoto bell fidelity proxy 0.763 < 0.9"
       }
     ]
   },
