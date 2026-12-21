@@ -47,10 +47,12 @@ def main() -> None:
         "train_vs_external": eval_metrics,
         "operational_replay": {"FakeSherbrooke": operational_s, "FakeKyoto": operational_k},
         "alerts": alerts,
-        "trl_scope": (
-            "TRL5 (scoped): calibration-conditioned benchmark and operational replay validated on "
-            "real IBM device calibration property snapshots embedded in qiskit_ibm_runtime "
-            "fake_provider (FakeSherbrooke, FakeKyoto) executed in Qiskit Aer noisy simulation. "
+        "maturity_level": 5,
+        "maturity_scope": (
+            "maturity level 5 (scoped): calibration-conditioned benchmark and operational replay "
+            "validated on real IBM device calibration property snapshots embedded in "
+            "qiskit_ibm_runtime fake_provider (FakeSherbrooke, FakeKyoto) executed in Qiskit Aer "
+            "noisy simulation with named baselines (ideal noiseless, homogenized mean gate/readout errors). "
             "Live exclusive IBM Quantum QPU jobs were NOT executed in this repository run."
         ),
     }
@@ -72,6 +74,19 @@ def main() -> None:
     plt.legend()
     plt.tight_layout()
     plt.savefig(fig_dir / "t1_comparison.png", dpi=120)
+    plt.close()
+
+    base_train = eval_metrics["baselines_train_device"]["mean_fidelity_proxy"]
+    labels = list(base_train.keys())
+    vals = [base_train[k] for k in labels]
+    plt.figure(figsize=(6, 3))
+    plt.bar(range(len(labels)), vals, color=["#2a6f97", "#e9c46a", "#e76f51"])
+    plt.xticks(range(len(labels)), [l.replace("_", "\n") for l in labels], fontsize=8)
+    plt.ylabel("mean fidelity proxy")
+    plt.title(f"Baselines on {eval_metrics['train_device']}")
+    plt.ylim(0, 1.05)
+    plt.tight_layout()
+    plt.savefig(fig_dir / "baseline_comparison.png", dpi=120)
     plt.close()
 
     print(json.dumps({k: results[k] for k in results if k != "train_vs_external"}, indent=2))

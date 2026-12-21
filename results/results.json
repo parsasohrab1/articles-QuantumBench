@@ -9,7 +9,7 @@
     "train_device": "FakeSherbrooke",
     "external_device": "FakeKyoto",
     "train": {
-      "mean_fidelity_proxy": 0.97607421875,
+      "mean_fidelity_proxy": 0.9769287109375,
       "circuits": [
         {
           "circuit": "bell",
@@ -17,94 +17,29 @@
             0,
             1
           ],
-          "fidelity_proxy": 0.96826171875
+          "fidelity_proxy": 0.9609375
         },
         {
           "circuit": "x_gate",
           "qubits": [
             0
-          ],
-          "fidelity_proxy": 0.990234375
-        },
-        {
-          "circuit": "bell",
-          "qubits": [
-            2,
-            3
-          ],
-          "fidelity_proxy": 0.9619140625
-        },
-        {
-          "circuit": "x_gate",
-          "qubits": [
-            2
-          ],
-          "fidelity_proxy": 0.986328125
-        },
-        {
-          "circuit": "bell",
-          "qubits": [
-            4,
-            5
-          ],
-          "fidelity_proxy": 0.96337890625
-        },
-        {
-          "circuit": "x_gate",
-          "qubits": [
-            4
           ],
           "fidelity_proxy": 0.98779296875
         },
         {
           "circuit": "bell",
           "qubits": [
-            10,
-            11
-          ],
-          "fidelity_proxy": 0.9638671875
-        },
-        {
-          "circuit": "x_gate",
-          "qubits": [
-            10
-          ],
-          "fidelity_proxy": 0.98681640625
-        }
-      ]
-    },
-    "external": {
-      "mean_fidelity_proxy": 0.813232421875,
-      "circuits": [
-        {
-          "circuit": "bell",
-          "qubits": [
-            0,
-            1
-          ],
-          "fidelity_proxy": 0.79248046875
-        },
-        {
-          "circuit": "x_gate",
-          "qubits": [
-            0
-          ],
-          "fidelity_proxy": 0.84326171875
-        },
-        {
-          "circuit": "bell",
-          "qubits": [
             2,
             3
           ],
-          "fidelity_proxy": 0.80029296875
+          "fidelity_proxy": 0.96826171875
         },
         {
           "circuit": "x_gate",
           "qubits": [
             2
           ],
-          "fidelity_proxy": 0.837890625
+          "fidelity_proxy": 0.9873046875
         },
         {
           "circuit": "bell",
@@ -112,14 +47,14 @@
             4,
             5
           ],
-          "fidelity_proxy": 0.7880859375
+          "fidelity_proxy": 0.96728515625
         },
         {
           "circuit": "x_gate",
           "qubits": [
             4
           ],
-          "fidelity_proxy": 0.82763671875
+          "fidelity_proxy": 0.9892578125
         },
         {
           "circuit": "bell",
@@ -127,37 +62,122 @@
             10,
             11
           ],
-          "fidelity_proxy": 0.77978515625
+          "fidelity_proxy": 0.96728515625
         },
         {
           "circuit": "x_gate",
           "qubits": [
             10
           ],
-          "fidelity_proxy": 0.83642578125
+          "fidelity_proxy": 0.9873046875
         }
       ]
     },
-    "generalization_gap": 0.162841796875
+    "external": {
+      "mean_fidelity_proxy": 0.81048583984375,
+      "circuits": [
+        {
+          "circuit": "bell",
+          "qubits": [
+            0,
+            1
+          ],
+          "fidelity_proxy": 0.77880859375
+        },
+        {
+          "circuit": "x_gate",
+          "qubits": [
+            0
+          ],
+          "fidelity_proxy": 0.83642578125
+        },
+        {
+          "circuit": "bell",
+          "qubits": [
+            2,
+            3
+          ],
+          "fidelity_proxy": 0.7939453125
+        },
+        {
+          "circuit": "x_gate",
+          "qubits": [
+            2
+          ],
+          "fidelity_proxy": 0.8349609375
+        },
+        {
+          "circuit": "bell",
+          "qubits": [
+            4,
+            5
+          ],
+          "fidelity_proxy": 0.78173828125
+        },
+        {
+          "circuit": "x_gate",
+          "qubits": [
+            4
+          ],
+          "fidelity_proxy": 0.83935546875
+        },
+        {
+          "circuit": "bell",
+          "qubits": [
+            10,
+            11
+          ],
+          "fidelity_proxy": 0.783203125
+        },
+        {
+          "circuit": "x_gate",
+          "qubits": [
+            10
+          ],
+          "fidelity_proxy": 0.83544921875
+        }
+      ]
+    },
+    "generalization_gap": 0.16644287109375,
+    "baselines_train_device": {
+      "device": "FakeSherbrooke",
+      "shots": 2048,
+      "mean_fidelity_proxy": {
+        "calibration_conditioned": 0.9735107421875,
+        "homogenized_mean_errors": 0.92755126953125,
+        "ideal_noiseless": 1.0
+      },
+      "calibration_minus_homogenized": 0.04595947265625
+    },
+    "baselines_external_device": {
+      "device": "FakeKyoto",
+      "shots": 2048,
+      "mean_fidelity_proxy": {
+        "calibration_conditioned": 0.805908203125,
+        "homogenized_mean_errors": 0.898681640625,
+        "ideal_noiseless": 1.0
+      },
+      "calibration_minus_homogenized": -0.0927734375
+    }
   },
   "operational_replay": {
     "FakeSherbrooke": {
       "device": "FakeSherbrooke",
       "replay_windows": 13,
-      "mean_latency_ms": 2519.7432823846166,
-      "p95_latency_ms": 2734.5426492,
-      "mean_fidelity_proxy": 0.9888822115384616,
-      "fidelity_drift_std": 0.003935437828048806,
+      "mean_latency_ms": 2175.1074559999956,
+      "p95_latency_ms": 2267.469416600011,
+      "mean_fidelity_proxy": 0.9880558894230769,
+      "fidelity_drift_std": 0.00235996991671769,
       "fidelity_drop_alerts": 0,
       "run_failures": 0
     },
     "FakeKyoto": {
       "device": "FakeKyoto",
       "replay_windows": 13,
-      "mean_latency_ms": 2775.221852999996,
-      "p95_latency_ms": 2899.0695503999746,
-      "mean_fidelity_proxy": 0.8374399038461539,
-      "fidelity_drift_std": 0.013733121743161675,
+      "mean_latency_ms": 2427.8539404615194,
+      "p95_latency_ms": 2509.387030399944,
+      "mean_fidelity_proxy": 0.837890625,
+      "fidelity_drift_std": 0.009293263479195561,
       "fidelity_drop_alerts": 0,
       "run_failures": 0
     }
@@ -168,11 +188,12 @@
       {
         "device": "FakeKyoto",
         "circuit": "bell",
-        "fidelity_proxy": 0.76318359375,
+        "fidelity_proxy": 0.78271484375,
         "threshold": 0.9,
-        "message": "FakeKyoto bell fidelity proxy 0.763 < 0.9"
+        "message": "FakeKyoto bell fidelity proxy 0.783 < 0.9"
       }
     ]
   },
-  "trl_scope": "TRL5 (scoped): calibration-conditioned benchmark and operational replay validated on real IBM device calibration property snapshots embedded in qiskit_ibm_runtime fake_provider (FakeSherbrooke, FakeKyoto) executed in Qiskit Aer noisy simulation. Live exclusive IBM Quantum QPU jobs were NOT executed in this repository run."
+  "maturity_level": 5,
+  "maturity_scope": "maturity level 5 (scoped): calibration-conditioned benchmark and operational replay validated on real IBM device calibration property snapshots embedded in qiskit_ibm_runtime fake_provider (FakeSherbrooke, FakeKyoto) executed in Qiskit Aer noisy simulation with named baselines (ideal noiseless, homogenized mean gate/readout errors). Live exclusive IBM Quantum QPU jobs were NOT executed in this repository run."
 }

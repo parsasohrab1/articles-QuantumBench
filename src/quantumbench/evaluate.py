@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from quantumbench.baselines import compare_baselines_on_device
 from quantumbench.model import BenchmarkResult, circuit_bell, circuit_single_x, run_benchmark
 
 
@@ -46,4 +47,6 @@ def train_external_eval(
             np.mean([r.fidelity_proxy for r in train_rows])
             - np.mean([r.fidelity_proxy for r in ext_rows])
         ),
+        "baselines_train_device": compare_baselines_on_device(train_device, qubit_sets=qubit_sets),
+        "baselines_external_device": compare_baselines_on_device(external_device, qubit_sets=qubit_sets),
     }
