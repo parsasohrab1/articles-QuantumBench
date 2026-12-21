@@ -46,25 +46,85 @@ def circuit_single_x() -> QuantumCircuit:
     return qc
 
 
-def run_benchmark(
+def run_ideal_benchmark(
+    circuit: QuantumCircuit,
+    qubits: list[int],
+    shots: int = 4096,
+    label: str = "bell",
+    device_label: str = "ideal_noiseless",
+) -> BenchmarkResult:
+    """Noiseless Aer simulator upper bound (not device-calibrated)."""
+    sim = AerSimulator()
+    return _execute_benchmark(device_label, circuit, qubits, shots, label, sim)
+
+
+def run_uniform_depolarizing_benchmark(
     device: str,
     circuit: QuantumCircuit,
     qubits: list[int],
     shots: int = 4096,
     label: str = "bell",
+    p_error: float | None = None,
 ) -> BenchmarkResult:
-    nm = noise_model_for(device)
+    """Homogenized-mean gate + readout errors from backend calibration (weak baseline)."""
+    from qiskit_aer.noise import ReadoutError, depolarizing_error
+
+    cls = BACKENDS[device]
+    backend = cls()
+    props = backend.properties()
+    gate_errs: list[float] = []
+    cx_errs: list[float] = []
+    ro_errs: list[float] = []
+    nq = backend.num_qubits
+    for q in range(min(48, nq)):
+        try:
+            ro_errs.append(float(props.readout_error(q)))
+        except Exception:
+            pass
+        for g in ("sx", "x", "rz", "h"):
+            try:
+                ge = props.gate_error(g, q)
+                if ge is not None and ge == ge:
+                    gate_errs.append(float(ge))
+            except Exception:
+                pass
+        for g in ("cx", "ecr"):
+            try:
+                ge = props.gate_error(g, (q, (q + 1) % nq))
+                if ge is not None and ge == ge:
+                    cx_errs.append(float(ge))
+            except Exception:
+                pass
+    mean_1q = p_error if p_error is not None else float(np.mean(gate_errs or [0.01]))
+    mean_2q = float(np.mean(cx_errs or [0.02]))
+    mean_ro = float(np.mean(ro_errs or [0.02]))
+    nm = NoiseModel()
+    err1 = depolarizing_error(min(max(mean_1q, 1e-6), 0.25), 1)
+    err2 = depolarizing_error(min(max(mean_2q, 1e-6), 0.25), 2)
+    nm.add_all_qubit_quantum_error(err1, ["x", "sx", "rz", "h"])
+    nm.add_all_qubit_quantum_error(err2, ["cx", "ecr"])
+    p0, p1 = max(0.0, min(1.0, 1.0 - mean_ro)), mean_ro
+    nm.add_all_qubit_readout_error(ReadoutError([[p0, p1], [p1, p0]]))
     sim = AerSimulator(noise_model=nm)
+    return _execute_benchmark(f"{device}_homogenized_mean_errors", circuit, qubits, shots, label, sim)
+
+
+def _execute_benchmark(
+    device: str,
+    circuit: QuantumCircuit,
+    qubits: list[int],
+    shots: int,
+    label: str,
+    sim: AerSimulator,
+) -> BenchmarkResult:
     transpiled = circuit.copy()
     result = sim.run(transpiled, shots=shots).result()
     counts = result.get_counts()
-    # for bell, ideal dominant |00> and |11>; use |00> probability as sanity
     p0 = counts.get("0" * circuit.num_qubits, 0) / shots
     if label == "bell":
         p11 = counts.get("1" * circuit.num_qubits, 0) / shots
         fidelity_proxy = float(p0 + p11)
     else:
-        # x gate on |0> expects |1>
         p1 = counts.get("1", 0) / shots
         fidelity_proxy = float(p1)
     return BenchmarkResult(
@@ -75,3 +135,15 @@ def run_benchmark(
         fidelity_proxy=fidelity_proxy,
         shots=shots,
     )
+
+
+def run_benchmark(
+    device: str,
+    circuit: QuantumCircuit,
+    qubits: list[int],
+    shots: int = 4096,
+    label: str = "bell",
+) -> BenchmarkResult:
+    nm = noise_model_for(device)
+    sim = AerSimulator(noise_model=nm)
+    return _execute_benchmark(device, circuit, qubits, shots, label, sim)
